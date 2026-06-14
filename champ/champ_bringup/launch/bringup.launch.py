@@ -256,7 +256,7 @@ def generate_launch_description():
             declare_publish_odom_tf,
             declare_close_loop_odom,
             description_ld,
-            quadruped_controller_node,
+            # quadruped_controller_node,
             state_estimator_node,
             base_to_footprint_ekf,
             footprint_to_odom_ekf,

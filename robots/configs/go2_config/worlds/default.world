@@ -13,6 +13,7 @@
       </attenuation>
       <direction>-0.5 0.5 -1</direction>
     </light>
+
     <model name='ground_plane'>
       <static>1</static>
       <link name='link'>
@@ -26,8 +27,8 @@
           <surface>
             <friction>
               <ode>
-                <mu>100</mu>
-                <mu2>50</mu2>
+                <mu>100.0</mu> 
+                <mu2>50.0</mu2>
               </ode>
               <torsional>
                 <ode/>
@@ -60,7 +61,8 @@
         <gravity>1</gravity>
       </link>
     </model>
-    <gravity>0 0 -9.8</gravity>
+
+    <gravity>0 0 -9.81</gravity>
     <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
     <atmosphere type='adiabatic'/>
     <physics name='default_physics' default='0' type='ode'>
@@ -68,11 +70,73 @@
       <real_time_factor>1</real_time_factor>
       <real_time_update_rate>1000</real_time_update_rate>
     </physics>
+
+    <model name='ramp_5_deg'>
+      <static>true</static>
+      <link name='link'>
+        <pose>2.5 -1.5 0.06 0.0 0.0873 0.0</pose>
+        <collision name='collision'>
+          <geometry><box><size>3.0 1.0 0.05</size></box></geometry>
+          <surface><friction><ode><mu>100.0</mu><mu2>50.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>3.0 1.0 0.05</size></box></geometry>
+          <material><ambient>0.2 0.5 0.2 1</ambient><diffuse>0.2 0.7 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name='ramp_10_deg'>
+      <static>true</static>
+      <link name='link'>
+        <pose>2.5 0.0 0.11 0.0 0.1745 0.0</pose>
+        <collision name='collision'>
+          <geometry><box><size>3.0 1.0 0.05</size></box></geometry>
+          <surface><friction><ode><mu>100.0</mu><mu2>50.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>3.0 1.0 0.05</size></box></geometry>
+          <material><ambient>0.5 0.5 0.2 1</ambient><diffuse>0.7 0.7 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name='ramp_15_deg'>
+      <static>true</static>
+      <link name='link'>
+        <pose>2.5 1.5 0.16 0.0 0.2618 0.0</pose>
+        <collision name='collision'>
+          <geometry><box><size>3.0 1.0 0.05</size></box></geometry>
+          <surface><friction><ode><mu>100.0</mu><mu2>50.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>3.0 1.0 0.05</size></box></geometry>
+          <material><ambient>0.5 0.3 0.1 1</ambient><diffuse>0.7 0.4 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name='ramp_20_deg'>
+      <static>true</static>
+      <link name='link'>
+        <pose>2.5 3.0 0.21 0.0 0.3491 0.0</pose>
+        <collision name='collision'>
+          <geometry><box><size>3.0 1.0 0.05</size></box></geometry>
+          <surface><friction><ode><mu>100.0</mu><mu2>50.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name='visual'>
+          <geometry><box><size>3.0 1.0 0.05</size></box></geometry>
+          <material><ambient>0.5 0.1 0.1 1</ambient><diffuse>0.7 0.2 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
     <scene>
       <ambient>0.4 0.4 0.4 1</ambient>
       <background>0.7 0.7 0.7 1</background>
       <shadows>1</shadows>
     </scene>
+
     <spherical_coordinates>
       <surface_model>EARTH_WGS84</surface_model>
       <latitude_deg>0</latitude_deg>
@@ -80,6 +144,7 @@
       <elevation>0</elevation>
       <heading_deg>0</heading_deg>
     </spherical_coordinates>
+
     <state world_name='default'>
       <sim_time>0</sim_time>
       <real_time>0</real_time>
@@ -99,9 +164,10 @@
         <pose frame=''>0 0 10 0 -0 0</pose>
       </light>
     </state>
+
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose frame=''>4.60123 -4.94126 1.71211 0 0.275643 2.35619</pose>
+        <pose frame=''>5.5 -4.0 2.5 0 0.35 2.2</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>

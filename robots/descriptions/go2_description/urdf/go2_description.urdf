@@ -67,6 +67,14 @@ Stephen Brawner (brawner@gmail.com)
       </geometry>
     </collision>
   </link>
+  <!-- <link name = world/> -->
+
+  <!-- Lift the entire robot into the air -->
+  <!-- <joint name="world_to_base_fixed" type="fixed">
+    <parent link="world" />
+    <child link="base" />
+    <origin xyz="0 0 3.6" rpy="0 0 0" />   
+  </joint> -->
   <joint
     name="Head_upper_joint"
     type="fixed" dont_collapse="true">
