@@ -29,7 +29,7 @@ def generate_launch_description():
     ).find("go2_description")
     joints_config = os.path.join(config_pkg_share, "config/joints/joints.yaml")
     ros_control_config = os.path.join(
-        config_pkg_share, "/config/ros_control/ros_control.yaml"
+        config_pkg_share, "config/ros_control/ros_control.yaml"
     )
     gait_config = os.path.join(config_pkg_share, "config/gait/gait.yaml")
     links_config = os.path.join(config_pkg_share, "config/links/links.yaml")
@@ -64,12 +64,11 @@ def generate_launch_description():
     )
     declare_world_init_x = DeclareLaunchArgument("world_init_x", default_value="0.0")
     declare_world_init_y = DeclareLaunchArgument("world_init_y", default_value="0.0")
-    declare_world_init_z = DeclareLaunchArgument("world_init_z", default_value="0.275")
+    declare_world_init_z = DeclareLaunchArgument("world_init_z", default_value="0.375")
     declare_world_init_heading = DeclareLaunchArgument(
         "world_init_heading", default_value="0.0"
     )
 
-    
     bringup_ld = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
@@ -88,10 +87,13 @@ def generate_launch_description():
             "gazebo": "true",
             "lite": LaunchConfiguration("lite"),
             "rviz": LaunchConfiguration("rviz"),
-            "joint_controller_topic": "joint_group_effort_controller/joint_trajectory",
+            # FIX 1: Swapped target topic from /joint_trajectory to /commands to align with the new plugin interface
+            "joint_controller_topic": "joint_group_effort_controller/commands",
             "hardware_connected": "false",
             "publish_foot_contacts": "false",
             "close_loop_odom": "true",
+            # FIX 2: Forwarded custom control config file to child bringup macro loops
+            "ros_control_file": LaunchConfiguration("ros_control_file"),
         }.items(),
     )
 
@@ -114,6 +116,8 @@ def generate_launch_description():
             "world_init_heading": LaunchConfiguration("world_init_heading"),
             "gui": LaunchConfiguration("gui"),
             "close_loop_odom": "true",
+            # FIX 3: Passed your custom configuration pathway parameter downstream directly to Gazebo spawn hooks
+            "ros_control_file": LaunchConfiguration("ros_control_file"),
         }.items(),
     )
 
@@ -132,6 +136,5 @@ def generate_launch_description():
             declare_world_init_heading,
             bringup_ld,
             gazebo_ld
-
         ]
     )

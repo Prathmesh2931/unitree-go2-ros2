@@ -67,6 +67,7 @@ Stephen Brawner (brawner@gmail.com)
       </geometry>
     </collision>
   </link>
+  
   <!-- <link name = world/> -->
 
   <!-- Lift the entire robot into the air -->
