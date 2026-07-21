@@ -1,16 +1,13 @@
 <?xml version="1.0"?>
 <robot>
-
-    
     <gazebo>
-      <plugin name="p3d_base_controller" filename="libgazebo_ros_p3d.so">
+    <plugin name="p3d_base_controller" filename="libgazebo_ros_p3d.so">
         <ros>
             <remapping>odom:=odom/ground_truth</remapping>
         </ros>
-
         <body_name>base_link</body_name>
         <frame_name>world</frame_name>
-        <update_rate>10.0</update_rate>
+        <update_rate>250.0</update_rate>
         <xyz_offset>0 0 0</xyz_offset>
         <rpy_offset>0 0 0</rpy_offset>
         <gaussian_noise>0.01</gaussian_noise>
@@ -20,53 +17,23 @@
     <gazebo>
         <plugin filename="libgazebo_ros2_control.so" name="gazebo_ros2_control">
         <parameters>$(find go2_description)/config/ros_control/ros_control.yaml</parameters>
-      </plugin>
+        </plugin>
     </gazebo>
 
     <gazebo reference="imu_link">
         <sensor name="imu_sensor" type="imu">
             <always_on>true</always_on>
-            <update_rate>100</update_rate>
+            <update_rate>250</update_rate>
             <imu>
             <angular_velocity>
-                <x>
-                <noise type="gaussian">
-                    <mean>0.0</mean>
-                    <stddev>2e-4</stddev>
-                </noise>
-                </x>
-                <y>
-                <noise type="gaussian">
-                    <mean>0.0</mean>
-                    <stddev>2e-4</stddev>
-                </noise>
-                </y>
-                <z>
-                <noise type="gaussian">
-                    <mean>0.0</mean>
-                    <stddev>2e-4</stddev>
-                </noise>
-                </z>
+                <x><noise type="gaussian"><mean>0.0</mean><stddev>2e-4</stddev></noise></x>
+                <y><noise type="gaussian"><mean>0.0</mean><stddev>2e-4</stddev></noise></y>
+                <z><noise type="gaussian"><mean>0.0</mean><stddev>2e-4</stddev></noise></z>
             </angular_velocity>
             <linear_acceleration>
-                <x>
-                <noise type="gaussian">
-                    <mean>0.0</mean>
-                    <stddev>1.7e-2</stddev>
-                </noise>
-                </x>
-                <y>
-                <noise type="gaussian">
-                    <mean>0.0</mean>
-                    <stddev>1.7e-2</stddev>
-                </noise>
-                </y>
-                <z>
-                <noise type="gaussian">
-                    <mean>0.0</mean>
-                    <stddev>1.7e-2</stddev>
-                </noise>
-                </z>
+                <x><noise type="gaussian"><mean>0.0</mean><stddev>1.7e-2</stddev></noise></x>
+                <y><noise type="gaussian"><mean>0.0</mean><stddev>1.7e-2</stddev></noise></y>
+                <z><noise type="gaussian"><mean>0.0</mean><stddev>1.7e-2</stddev></noise></z>
             </linear_acceleration>
             </imu>
             <plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
@@ -79,10 +46,6 @@
         </sensor>
     </gazebo>
 
-    <!-- <gazebo reference="base_link">
-        <turnGravityOff>false</turnGravityOff>
-    </gazebo> -->
-
     <gazebo reference="trunk">
         <mu1>0.2</mu1>
         <mu2>0.2</mu2>
@@ -90,21 +53,9 @@
         <kd>1.0</kd>
     </gazebo>
 
-    <!-- <gazebo reference="stick_link">
-        <mu1>0.2</mu1>
-        <mu2>0.2</mu2>
-    </gazebo> -->
-
-    <!-- <gazebo reference="imu_link">
-        <mu1>0.2</mu1>
-        <mu2>0.2</mu2>
-    </gazebo> -->
-
-    <!-- FL leg -->
     <gazebo reference="lf_hip_link">
         <mu1>0.2</mu1>
         <mu2>0.2</mu2>
-
     </gazebo>
     <gazebo reference="lf_upper_leg_link">
         <mu1>0.2</mu1>
@@ -124,9 +75,22 @@
         <self_collide>1</self_collide>
         <kp>10000.0</kp>
         <kd>1.0</kd>
+        <sensor name="lf_foot_contact" type="contact">
+            <always_on>true</always_on>
+            <update_rate>250.0</update_rate>
+            <contact>
+                <collision>lf_lower_leg_link_fixed_joint_lump__lf_foot_link_collision_1</collision> 
+            </contact>
+            <plugin name="lf_bumper" filename="libgazebo_ros_bumper.so">
+                <ros>
+                    <namespace>gazebo</namespace>
+                    <remapping>bumper_states:=lf_bumper</remapping> 
+                </ros>
+                <frame_name>lf_foot_link</frame_name>
+            </plugin>
+        </sensor>
     </gazebo>
 
-    <!-- FR leg -->
     <gazebo reference="rf_hip">
         <mu1>0.2</mu1>
         <mu2>0.2</mu2>
@@ -149,9 +113,22 @@
         <self_collide>1</self_collide>
         <kp>10000.0</kp>
         <kd>1.0</kd>
+        <sensor name="rf_foot_contact" type="contact">
+            <always_on>true</always_on>
+            <update_rate>250.0</update_rate>
+            <contact>
+                <collision>rf_lower_leg_link_fixed_joint_lump__rf_foot_link_collision_1</collision> 
+            </contact>
+            <plugin name="rf_bumper" filename="libgazebo_ros_bumper.so">
+                <ros>
+                    <namespace>gazebo</namespace>
+                    <remapping>bumper_states:=rf_bumper</remapping>
+                </ros>
+                <frame_name>rf_foot_link</frame_name>
+            </plugin>
+        </sensor>
     </gazebo>
 
-    <!-- RL leg -->
     <gazebo reference="lh_hip">
         <mu1>0.2</mu1>
         <mu2>0.2</mu2>
@@ -174,9 +151,22 @@
         <self_collide>1</self_collide>
         <kp>10000.0</kp>
         <kd>1.0</kd>
+        <sensor name="lh_foot_contact" type="contact">
+            <always_on>true</always_on>
+            <update_rate>250.0</update_rate>
+            <contact>
+                <collision>lh_lower_leg_link_fixed_joint_lump__lh_foot_link_collision_1</collision> 
+            </contact>
+            <plugin name="lh_bumper" filename="libgazebo_ros_bumper.so">
+                <ros>
+                    <namespace>gazebo</namespace>
+                    <remapping>bumper_states:=lh_bumper</remapping>
+                </ros>
+                <frame_name>lh_foot_link</frame_name>
+            </plugin>
+        </sensor>
     </gazebo>
 
-    <!-- RR leg -->
     <gazebo reference="rh_hip">
         <mu1>0.2</mu1>
         <mu2>0.2</mu2>
@@ -199,6 +189,21 @@
         <self_collide>1</self_collide>
         <kp>10000.0</kp>
         <kd>1.0</kd>
+        <sensor name="rh_foot_contact" type="contact">
+            <always_on>true</always_on>
+            <update_rate>250.0</update_rate>
+            <contact>
+                <collision>rh_lower_leg_link_fixed_joint_lump__rh_foot_link_collision_1</collision> 
+            </contact>
+            <plugin name="rh_bumper" filename="libgazebo_ros_bumper.so">
+                <ros>
+                    <namespace>gazebo</namespace>
+                    <remapping>bumper_states:=rh_bumper</remapping>
+                </ros>
+                <frame_name>rh_foot_link</frame_name>
+            </plugin>
+        </sensor>
     </gazebo>
+
 
 </robot>
